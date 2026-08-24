@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find the onset time of a phrase in a day's words.json.
+"""Find the onset time of a phrase in a build dir's words.json.
 
 usage: find-onset.py <build-dir> <phrase> [<phrase> ...]
 

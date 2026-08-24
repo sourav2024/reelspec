@@ -17,9 +17,10 @@
 #
 # usage: transcribe.sh <wav> <lang> <ml> <out-prefix> [duration_s]
 set -e
-WAV="$1"; LANG="${2:-en}"; ML="${3:-1}"; PREFIX="${4:-w}"
-MODEL="$HOME/.cache/whisper/ggml-large-v3-turbo.bin"
+WAV="$1"; LNG="${2:-en}"; ML="${3:-1}"; PREFIX="${4:-w}"
+MODEL="${WHISPER_MODEL:-$HOME/.cache/whisper/ggml-large-v3-turbo.bin}"
 WINDOW=28
+[ -f "$MODEL" ] || { echo "no whisper model at $MODEL (set WHISPER_MODEL)"; exit 1; }
 
 DUR="${5:-$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WAV" | cut -d. -f1)}"
 
@@ -33,13 +34,13 @@ THREADS=$(( $(sysctl -n hw.ncpu) / JOBS ))
 
 echo "free ${FREE_GB}GB -> ${JOBS} parallel job(s), ${THREADS} threads each"
 
-running=0
+# Throttle by counting live jobs — `wait -n` needs bash 4.3, and macOS ships
+# bash 3.2, where it silently degraded to wait-for-all (serial in practice).
 for (( off=0; off<DUR*1000; off+=WINDOW*1000 )); do
-  ( whisper-cli -m "$MODEL" -f "$WAV" -l "$LANG" -ml "$ML" -bs 5 -et 2.8 -mc 0 \
+  while [ "$(jobs -r | wc -l)" -ge "$JOBS" ]; do sleep 0.2; done
+  ( whisper-cli -m "$MODEL" -f "$WAV" -l "$LNG" -ml "$ML" -bs 5 -et 2.8 -mc 0 \
       -t "$THREADS" --offset-t "$off" --duration $((WINDOW*1000)) \
       > "${PREFIX}-${off}.log" 2>&1 ) &
-  running=$((running+1))
-  if [ "$running" -ge "$JOBS" ]; then wait -n 2>/dev/null || wait; running=$((running-1)); fi
 done
 wait
 echo "done -> ${PREFIX}-*.log"

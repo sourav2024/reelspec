@@ -118,8 +118,9 @@ export const Block = ({ value, index, state, x, pulse }) => {
         opacity: is('eliminated') ? 0.2 : 1,
       }} />
 
-      {/* index label — sits just under the rail; markers live lower still
-          (bottom:-178 in Reel) so the two never overlap */}
+      {/* index label — sits just under the rail; the LOW/HIGH markers hang
+          lower still (Reel's Marker, top:84 below the rail) so they never
+          overlap */}
       <div style={{
         position: 'absolute', left: '50%', bottom: -62, transform: 'translateX(-50%)',
         fontSize: 24, fontWeight: 600, color: idxColor,

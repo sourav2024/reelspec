@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 import { C, FONT } from './theme.js';
 import {
-  win, Backdrop, AudioTrack, SeriesBadge, ActBanner, Caption, SignOffCard,
+  win, Backdrop, AudioTrack, SeriesBadge, ActBanner, Caption, SignOffCard, CAP_LEAD,
 } from './shell.jsx';
 import { CAST, POSE, blendPose, useBreathe, useBlink, useTalk } from './characters.jsx';
 import { Person3D, Stage3D } from './characters3d.jsx';
@@ -24,7 +24,7 @@ export const PipelineDemoReel = ({ spec }) => {
 
   const beat = (kind) => spec.beats.find((b) => b.kind === kind);
   const act = [...spec.acts].reverse().find((a) => t >= a.t && t < a.out);
-  const cap = [...spec.captions].reverse().find((c) => t >= c.t - 0.09 && t < c.out);
+  const cap = [...spec.captions].reverse().find((c) => t >= c.t - CAP_LEAD && t < c.out);
   const M = spec.moments;
 
   const pop = (at) =>

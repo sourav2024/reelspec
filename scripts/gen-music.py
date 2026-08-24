@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 Music bed generator — a warm maj7 pad, pure stdlib.
 

@@ -93,11 +93,15 @@ export const Caption = ({ t, fps, cap, width, signoffBeat, bottom = 92, base = 5
    * 23 captions across 13 videos shipped that way before it was noticed.
    *
    * So: keep the interior punctuation, but strip it from the ENDS. "p99." and
-   * "p99" now agree, while "3.5" and "and/or" are untouched.
+   * "p99" now agree, while "3.5" and "and/or" are untouched. Both paren
+   * directions are stripped at both ends — an earlier version had the classes
+   * swapped (leading stripped ")" but not "("), so "(code" never matched
+   * `hot: 'code'`. If you edit this, edit scripts/verify-synth.js in the same
+   * commit; the gate must mirror this EXACTLY or it lies.
    */
   const norm = (w) => w
     .replace(/[^\w().,:/×?-]/g, '')
-    .replace(/^[.,:?)-]+|[.,:?(-]+$/g, '')
+    .replace(/^[.,:?()-]+|[.,:?()-]+$/g, '')
     .toLowerCase();
   return (
     <div style={{

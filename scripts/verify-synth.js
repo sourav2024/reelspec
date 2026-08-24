@@ -41,8 +41,16 @@ if (!slugs.length) {
  */
 const norm = (s) => String(s)
   .replace(/[^\w().,:/×?-]/g, '')
-  .replace(/^[.,:?)-]+|[.,:?(-]+$/g, '')
+  .replace(/^[.,:?()-]+|[.,:?()-]+$/g, '')
   .toLowerCase();
+
+/**
+ * The shell highlights a word only when norm(word) === norm(hot) — per-word
+ * EQUALITY, not substring. A `.includes()` check here would pass hot:'RENDER'
+ * against "RENDERED" while the shell renders no highlight at all.
+ */
+const hotMatches = (text, hot) =>
+  String(text).split(/\s+/).some((w) => norm(w) === norm(hot));
 let failed = 0;
 
 for (const slug of slugs) {
@@ -67,8 +75,8 @@ for (const slug of slugs) {
   for (let i = 0; i < caps.length; i++) {
     const c = caps[i];
     if (c.out <= c.t) errs.push(`caption ${i} "${c.text.slice(0, 30)}" has out <= t`);
-    if (c.hot && !norm(c.text).includes(norm(c.hot)))
-      errs.push(`caption ${i} hot "${c.hot}" not present in its text`);
+    if (c.hot && !hotMatches(c.text, c.hot))
+      errs.push(`caption ${i} hot "${c.hot}" does not match any word of its text`);
     if (i > 0) {
       const gap = +(c.t - caps[i - 1].out).toFixed(3);
       if (gap > 0.001) warn.push(`gap ${gap}s before caption ${i} "${c.text.slice(0, 30)}"`);

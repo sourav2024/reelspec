@@ -90,7 +90,7 @@ cd ..
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 remotion/public/<slug>-audio.wav)
 python3 scripts/gen-music.py examples/<slug>/music.wav "$DUR"
 scripts/mix-music.sh examples/<slug>/render.mp4 examples/<slug>/music.wav examples/<slug>/<slug>-FINAL.mp4
-cp examples/<slug>/<slug>-FINAL.mp4 remotion/out/<slug>.mp4
+mkdir -p remotion/out && cp examples/<slug>/<slug>-FINAL.mp4 remotion/out/<slug>.mp4
 node scripts/preflight.js <slug>
 ```
 

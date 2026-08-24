@@ -13,8 +13,5 @@ vo_inputs.txt
 .probe_*.aiff
 .package-lock-ref.json
 
-# keep the measured timing files — specs cite them
-!*/blocks.json
-
 # OS cruft
 .DS_Store

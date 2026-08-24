@@ -22,26 +22,6 @@ export default {
   array: [10, 20, 30, 40, 50, 60, 70, 80, 90],
   markerLabels: { low: 'LOW', high: 'HIGH' },
 
-  // ---- publishing metadata ----
-  category: 'dsa',            // dsa | backend | frontend | systemdesign
-  language: 'cpp',
-  hashtags: ['binarysearch', 'searchalgorithm', 'timecomplexity', 'bigo'],
-  caption: {
-    hook: 'Binary Search finds 70 in a 9-element array in just 2 steps. Linear search needs 7. 🔍',
-    body: `Every comparison throws away HALF the remaining candidates.
-
-That's why 1,000,000 sorted items take at most 20 steps — not 1,000,000.
-
-The catch: the array MUST be sorted. That's the price of admission.`,
-    keyPoints: [
-      'mid = low + (high - low) / 2  — avoids integer overflow',
-      'a[mid] < target → search right, else search left',
-      'Halving the range is what makes it O(log n)',
-    ],
-    question: 'What should I animate next — Merge Sort, LRU Cache, or Rate Limiter? 👇',
-    cta: 'Save this for your next interview prep 🔖  Follow for daily CS breakdowns.',
-  },
-
   duration: 40,
   payoffAt: 30,
   finaleAt: 36,
