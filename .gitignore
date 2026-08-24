@@ -1,0 +1,20 @@
+# dependencies / renders
+node_modules/
+remotion/out/
+remotion/.remotion/
+
+# generated audio & video intermediates (regenerable from script.txt)
+*.aiff
+*.wav
+*.mp4
+w-*.log
+vo_filter.txt
+vo_inputs.txt
+.probe_*.aiff
+.package-lock-ref.json
+
+# keep the measured timing files — specs cite them
+!*/blocks.json
+
+# OS cruft
+.DS_Store

@@ -1,0 +1,44 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "dur": 3.854,
+  "text": "This video was not filmed. Every frame you are watching was rendered from code."
+ },
+ {
+  "i": 1,
+  "start": 4.134,
+  "dur": 4.345,
+  "text": "The captions, the motion, the timing. All of it comes from one spec file."
+ },
+ {
+  "i": 2,
+  "start": 8.76,
+  "dur": 4.648,
+  "text": "Step one. A script becomes a voiceover, and every line gets a measured start time."
+ },
+ {
+  "i": 3,
+  "start": 13.688,
+  "dur": 8.572,
+  "text": "Step two. The spec pins every caption and every animation to those measured times. No guessing. When a word is spoken, its caption is already on screen."
+ },
+ {
+  "i": 4,
+  "start": 22.54,
+  "dur": 5.402,
+  "text": "Step three. The renderer draws every frame from the spec. Same input, same video, every time."
+ },
+ {
+  "i": 5,
+  "start": 28.222,
+  "dur": 4.897,
+  "text": "Even these characters are code. No downloads, no licences, just geometry."
+ },
+ {
+  "i": 6,
+  "start": 33.399,
+  "dur": 3.399,
+  "text": "Write a spec, run the pipeline, and this video is yours."
+ }
+]

@@ -1,0 +1,23 @@
+{
+  "name": "reelspec-renderer",
+  "version": "0.1.0",
+  "description": "Spec-driven reel renderer — every frame drawn from code, timed to measured voiceover onsets",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "studio": "remotion studio src/index.js",
+    "render": "remotion render src/index.js"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.7.0",
+    "@remotion/bundler": "^4.0.507",
+    "@remotion/cli": "^4.0.507",
+    "@remotion/renderer": "^4.0.507",
+    "@remotion/three": "^4.0.507",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "remotion": "^4.0.507",
+    "three": "^0.185.1"
+  }
+}

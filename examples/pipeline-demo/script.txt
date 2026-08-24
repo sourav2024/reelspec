@@ -1,0 +1,7 @@
+This video was not filmed. Every frame you are watching was rendered from code.
+The captions, the motion, the timing. All of it comes from one spec file.
+Step one. A script becomes a voiceover, and every line gets a measured start time.
+Step two. The spec pins every caption and every animation to those measured times. No guessing. When a word is spoken, its caption is already on screen.
+Step three. The renderer draws every frame from the spec. Same input, same video, every time.
+Even these characters are code. No downloads, no licences, just geometry.
+Write a spec, run the pipeline, and this video is yours.
