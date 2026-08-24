@@ -12,13 +12,14 @@ cd "$(dirname "$0")/.."
 
 echo "== 1/5 voiceover =="
 scripts/make-voiceover.sh examples/pipeline-demo
-cp examples/pipeline-demo/vo_norm.wav remotion/public/pipeline-demo-audio.wav
+# m4a rather than wav: it is committed, so a fresh clone renders out of the box
+ffmpeg -y -v error -i examples/pipeline-demo/vo_norm.wav -c:a aac -b:a 160k remotion/public/pipeline-demo-audio.m4a
 
 echo "== 2/5 verify the spec against the audio =="
 node scripts/verify-synth.js pipeline-demo
 
 echo "== 3/5 music bed =="
-DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 remotion/public/pipeline-demo-audio.wav)
+DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 examples/pipeline-demo/vo_norm.wav)
 python3 scripts/gen-music.py examples/pipeline-demo/music.wav "$DUR"
 
 echo "== 4/5 render (needs --gl=angle for the 3D beat) =="

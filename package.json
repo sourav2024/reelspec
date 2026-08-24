@@ -1,0 +1,12 @@
+{
+  "name": "reelspec",
+  "version": "0.1.0",
+  "description": "Spec-driven reel renderer — every frame drawn from code, timed to measured voiceover onsets",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "verify": "node scripts/verify-synth.js --all",
+    "preflight": "node scripts/preflight.js"
+  }
+}

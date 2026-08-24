@@ -21,7 +21,9 @@
  */
 const FPS = 30;
 
-export const AUDIO = 'pipeline-demo-audio.wav';
+// The m4a is COMMITTED so a fresh clone renders out of the box; rebuilding
+// via scripts/build-example.sh re-encodes it from your own `say` output.
+export const AUDIO = 'pipeline-demo-audio.m4a';
 
 /** Measured from the assembled voiceover. */
 export const DURATION = 36.80;
@@ -123,7 +125,7 @@ export const SPEC_LINES = [
   { text: 'duration: 36.80,  // measured', t: 4.60 },
   { text: 'captions: [ /* 16, tiled */ ],', t: 5.02 },
   { text: 'beats: [ /* one per visual */ ],', t: 5.40 },
-  { text: "audio: 'pipeline-demo-audio.wav',", t: 6.18 },
+  { text: "audio: 'pipeline-demo-audio.m4a',", t: 6.18 },
 ];
 
 /** Onset chips popped over the waveform in the 'measure' act. */

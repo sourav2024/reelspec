@@ -45,11 +45,17 @@ grep -qE '\bnginx\b' script.txt && echo "WARN: 'nginx' mangles — consider 'eng
 say -v "$VOICE" -o .probe_a.aiff "This is a voice check." 2>/dev/null || { echo "FAIL: say -v $VOICE errored"; exit 1; }
 say -o .probe_b.aiff "This is a voice check."
 if command -v md5 >/dev/null && [ "$(md5 -q .probe_a.aiff)" = "$(md5 -q .probe_b.aiff)" ]; then
-  DEFAULT_VOICE=$(defaults read com.apple.speech.voice.prefs SelectedVoiceName 2>/dev/null || echo "the system default")
-  if [ "$VOICE" != "$DEFAULT_VOICE" ]; then
+  # Identical output means either the voice fell back to the default, or the
+  # requested voice IS the default. Only hard-fail when the name registry
+  # positively lacks the voice; otherwise warn (the pref key that names the
+  # default is unreliable across macOS versions, and a false FAIL blocks
+  # legitimate builds).
+  if ! say -v '?' | grep -q "^${VOICE} "; then
     echo "FAIL: voice '$VOICE' is not installed — say fell back to the default voice."
+    echo "      List real voices with: say -v '?'"
     exit 1
   fi
+  echo "WARN: '$VOICE' output matches the default voice — it is probably the system default. Continuing."
 fi
 rm -f .probe_a.aiff .probe_b.aiff
 
