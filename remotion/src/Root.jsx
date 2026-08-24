@@ -3,11 +3,13 @@ import { Composition } from 'remotion';
 import { VIDEO } from './theme.js';
 import { Reel } from './Reel.jsx';
 import { PipelineDemoReel } from './PipelineDemoReel.jsx';
+import { PromoReel } from './PromoReel.jsx';
 import { CharsTestSheet } from './CharsTestSheet.jsx';
 import { Chars3DTestSheet } from './Chars3DTestSheet.jsx';
 import { Chars3DSweep } from './Chars3DSweep.jsx';
 import binarySearch from './specs/binary-search.js';
 import pipelineDemo from './specs/pipeline-demo.js';
+import promoReel from './specs/promo-reel.js';
 
 /**
  * Two kinds of composition live here:
@@ -36,6 +38,13 @@ export const RemotionRoot = () => (
       durationInFrames={Math.round(pipelineDemo.duration * VIDEO.fps)}
       fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height}
       defaultProps={{ spec: pipelineDemo }}
+    />
+    <Composition
+      id="promo-reel"
+      component={PromoReel}
+      durationInFrames={Math.round(promoReel.duration * VIDEO.fps)}
+      fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height}
+      defaultProps={{ spec: promoReel }}
     />
     <Composition
       id="chars-testsheet"

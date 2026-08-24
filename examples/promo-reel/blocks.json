@@ -1,0 +1,50 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "dur": 4.34,
+  "text": "I got tired of manually making developer reels, so I built something different."
+ },
+ {
+  "i": 1,
+  "start": 4.62,
+  "dur": 3.341,
+  "text": "Reelspec turns a script into an explainer reel, using code."
+ },
+ {
+  "i": 2,
+  "start": 8.24,
+  "dur": 5.959,
+  "text": "The script becomes a voiceover, the voiceover gets measured timings, and those timings drive the entire animation."
+ },
+ {
+  "i": 3,
+  "start": 14.479,
+  "dur": 3.538,
+  "text": "Remotion then renders every frame, the visuals, and the captions."
+ },
+ {
+  "i": 4,
+  "start": 18.297,
+  "dur": 5.46,
+  "text": "The pipeline even verifies caption timing, duration drift, and the finished video before delivery."
+ },
+ {
+  "i": 5,
+  "start": 24.037,
+  "dur": 2.69,
+  "text": "And the whole workflow can be operated through Claude Code."
+ },
+ {
+  "i": 6,
+  "start": 27.007,
+  "dur": 4.163,
+  "text": "By the way, the reel you are watching right now came out of this exact pipeline."
+ },
+ {
+  "i": 7,
+  "start": 31.45,
+  "dur": 2.634,
+  "text": "It's open source. Build reels like software."
+ }
+]

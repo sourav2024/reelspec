@@ -1,0 +1,17 @@
+$ npm run verify
+- binary-search  step-timeline spec, skipped (no captions)
+✓ pipeline-demo  36.8s  16 captions
+
+$ npm run preflight
+pipeline-demo
+  ✓ 1080x1920 (need 1080x1920)
+  ✓ codec h264
+  ✓ pix_fmt yuv420p
+  ✓ 30 fps
+  ✓ 36.8s
+  ✓ 3 MB
+  ✓ audio aac 48000Hz
+  ✓ peak -3.6 dB
+  ✓ noise floor -54.0 dB
+  ✓ duration matches spec (36.8s)
+✓ all reels publishable
