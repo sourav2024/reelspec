@@ -133,3 +133,7 @@ commercial use.
 
 If this saves you a render (or a hundred), consider
 [sponsoring @sourav2024](https://github.com/sponsors/sourav2024) ❤️
+
+## Design notes
+
+Architecture diagram, request flow, design trade-offs and known limitations: [docs/DESIGN-NOTES.md](docs/DESIGN-NOTES.md).
