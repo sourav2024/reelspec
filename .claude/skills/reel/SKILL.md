@@ -12,8 +12,11 @@ typing a time you didn't measure, stop and measure it.
 ## 0. Setup check
 
 - `cd remotion && npm install` if node_modules is missing.
-- macOS `say` + ffmpeg required for voiceover; whisper-cli optional (enables
-  word-level onsets; without it, time captions off `blocks.json` blocks).
+- ffmpeg required. Voice: macOS `say` (`make-voiceover.sh`, script.txt) or
+  the Kokoro neural voice (`make-voiceover-kokoro.sh`, vo.json — run
+  `scripts/setup-kokoro.sh` once). Prefer Kokoro for anything shipped.
+- whisper-cli optional (enables word-level onsets; without it, time captions
+  off `blocks.json` blocks). `WHISPER_MODEL` overrides the model path.
 
 ## 1. Script
 
@@ -36,9 +39,18 @@ scripts/make-voiceover.sh examples/<slug>
 cp examples/<slug>/vo_norm.wav remotion/public/<slug>-audio.wav
 ```
 
+Kokoro instead: write `examples/<slug>/vo.json` (see
+`examples/kokoro-voice/vo.json`; spoken punctuation, per-segment speed 0.92–1.08)
+and run `scripts/make-voiceover-kokoro.sh examples/<slug>`. Check the Kokoro
+pronunciation table in `docs/audio.md` first — plural acronyms drop their s.
+
 **Read the readback it prints, word for word.** A mangled word means fix the
 script (synonym for ordinary words; comma at the seam or context phrase for
 proper nouns) and rebuild. Note the TOTAL — that is your DURATION.
+
+Re-voicing an existing reel: `cp words.json words.v1.json` BEFORE rebuilding,
+then `python3 scripts/retime-spec.py examples/<slug> remotion/src/specs/<slug>.js`
+and review the diff — never re-measure 60 anchors by hand.
 
 ## 3. Measure anchors
 

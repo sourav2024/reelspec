@@ -28,6 +28,65 @@ sit near 10–15%). Override with `VOICE=`/`RATE=` env vars. Digit strings and
 anything numeric that matters get their own line at a slower rate (~160wpm) —
 see playbook rule 2.
 
+## The Kokoro voice (the series standard from Day 19)
+
+```text
+engine : Kokoro-82M via kokoro-onnx, fully local (no API, no cost, deterministic)
+voice  : af_heart   (en_US female — warm, confident, conversational)
+pace   : 1.12 global multiplier  (af_heart @1.0 is ~168wpm; 1.12 lands ~185wpm)
+speed  : 0.92–1.08 PER SEGMENT, relative — slow the payoff, push the setup
+pause  : 0.20–0.55s per segment, written into vo.json
+chain  : aresample=48000, highpass=f=70, loudnorm=I=-16:TP=-1.5:LRA=11, alimiter=0.95
+```
+
+What each Kokoro setting fixes compared with `say`:
+
+| `say` symptom | cause | Kokoro answer |
+| --- | --- | --- |
+| flat, even pacing | one global rate for the whole reel | per-segment `speed` |
+| identical sentence endings | concatenative synth, ~18% pitch variation | neural prosody |
+| metronomic gaps | fixed pause between all blocks | per-segment `pause` |
+| no emphasis on key terms | `say` ignores punctuation nuance | Kokoro reads `—`, `...`, `?`, `:` as real prosody |
+| reading-from-a-page feel | captions fed directly to TTS | `vo.json` is a *spoken* script; captions stay exact |
+
+These were A/B tested, and the simpler option won each time:
+
+- **Keep segments at sentence level.** Merging related sentences into one call
+  carries pitch across them, but listeners preferred the small prosodic reset
+  at each sentence. On short videos it sounds like deliberate emphasis.
+- **Don't add EQ.** A +1.2dB@4k / +1.5dB@8k shelf was tested. The voice
+  without it won.
+- **Use one voice.** A per-segment `voice` override exists, including blends
+  like `{"af_heart": 0.65, "af_bella": 0.35}`, but a blend on the hook lost
+  to plain af_heart.
+
+**Pacing grammar:** set hooks and transitions to ~1.04–1.08, normal
+explanation to ~1.0–1.02, the mechanism line to ~0.98, and the payoff to
+~0.92 with a longer pause after it. Keep the whole file inside 0.92–1.08.
+Outside that range the voice sounds like tape running at the wrong speed.
+
+**Kokoro pronunciation traps**, each confirmed by whisper readback. The `say`
+table in the playbook does not carry over, because Kokoro gets most of those
+words right and has its own traps:
+
+| write this | not this | because |
+| --- | --- | --- |
+| `mod-yoo-low` | `modulo` | → "Ma-JOO-lo" |
+| `technical debt` | bare `debt` | → "dead", which inverts the meaning |
+| `eye-dees` | `IDs` (plural) | the plural is dropped → "ID" |
+| `U U I Ds` | `UUIDs` | → "UIDs" |
+| `a counter of likes` | `a like counter` | → "light counter" |
+| `the first replica` | `Replica A` | the bare letter A is swallowed |
+| `sending everything ... again` | `resending` | → "resenting" |
+| `without a second write` | `without writing anything twice` | → "rioting" |
+| `any report that spans` | `Queries across` | → "Queer is across" |
+
+**Kokoro often drops the final s from plural acronyms.** `IDs`, `UUIDs` and
+`CRDTs` all lost it. Respell or reword any plural acronym, then confirm the
+fix by synthesizing that line on its own. Homophones in the readback
+(`write`→"right", `syncs`→"sinks") are whisper's mistake, not the voice's.
+A dropped or swapped word in an isolated re-synthesis is a real fault.
+
 ## The music bed
 
 `scripts/gen-music.py` synthesizes a warm maj7 pad (Cmaj7–Am7–Fmaj7–G6),

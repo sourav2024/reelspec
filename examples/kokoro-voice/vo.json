@@ -1,0 +1,17 @@
+{
+  "voice": "af_heart",
+  "pace": 1.12,
+  "segments": [
+    {"text": "This video was not filmed.", "speed": 0.95, "pause": 0.35},
+    {"text": "Every frame you are watching... was rendered from code.", "speed": 1.0, "pause": 0.40},
+    {"text": "The captions, the motion, the timing — all of it comes from one spec file.", "speed": 1.04, "pause": 0.45},
+    {"text": "Step one: a script becomes a voiceover, and every line gets a measured start time.", "speed": 1.02, "pause": 0.40},
+    {"text": "Step two: the spec pins every caption and every animation to those measured times.", "speed": 1.02, "pause": 0.25},
+    {"text": "No guessing.", "speed": 0.92, "pause": 0.30},
+    {"text": "When a word is spoken, its caption is already on screen.", "speed": 1.0, "pause": 0.45},
+    {"text": "Step three: the renderer draws every frame from the spec.", "speed": 1.02, "pause": 0.25},
+    {"text": "Same input? Same video. Every time.", "speed": 0.95, "pause": 0.45},
+    {"text": "Even these characters are code — no downloads, no licences, just geometry.", "speed": 1.0, "pause": 0.45},
+    {"text": "Write a spec, run the pipeline... and this video is yours.", "speed": 0.95, "pause": 0.0}
+  ]
+}

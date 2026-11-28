@@ -1,5 +1,6 @@
 #!/bin/bash
 # Build a TTS voiceover from a script.txt (macOS `say`).
+# For a better, cross-platform voice see make-voiceover-kokoro.sh.
 #
 # usage:  make-voiceover.sh <build-dir>
 #   e.g.  scripts/make-voiceover.sh examples/pipeline-demo
@@ -90,7 +91,8 @@ open('vo_filter.txt','w').write(';'.join(parts))
 open('vo_inputs.txt','w').write(' '.join(inputs))
 PY
 
-ffmpeg -y -v error $(cat vo_inputs.txt) -filter_complex_script vo_filter.txt -map "[out]" -ac 1 -ar 48000 vo_raw.wav
+# inline, not -filter_complex_script: that flag was removed in ffmpeg 8
+ffmpeg -y -v error $(cat vo_inputs.txt) -filter_complex "$(cat vo_filter.txt)" -map "[out]" -ac 1 -ar 48000 vo_raw.wav
 # No afftdn — synthetic speech has no room tone; denoising only dulls
 # consonants. (RECORDED voiceovers do want afftdn before loudnorm.)
 ffmpeg -y -v error -i vo_raw.wav \
@@ -141,4 +143,6 @@ for st,w in words:
 json.dump(clean,open('words.json','w'))
 print(f'   {len(clean)} word onsets -> words.json')
 PY
+# whisper sometimes stamps a whole window's words at ONE time — repair it.
+WHISPER_MODEL="$WHISPER_MODEL" python3 "$ROOT/scripts/fix-word-onsets.py" .
 echo "DONE: $DIR/vo_norm.wav"

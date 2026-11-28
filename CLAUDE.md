@@ -25,8 +25,8 @@ every rule in it was paid for. The short version an agent must not violate:
    script, not comments. When scaffolding from a previous reel, re-read every
    inherited guard.
 
-Workflow for a new reel: script.txt → `scripts/make-voiceover.sh` (read the
-readback it prints) → measure anchors → spec (copy the shape of
+Workflow for a new reel: script.txt → `scripts/make-voiceover.sh` (or vo.json
+→ `scripts/make-voiceover-kokoro.sh`, the shipping voice; read the readback it prints) → measure anchors → spec (copy the shape of
 `specs/pipeline-demo.js`) → component (copy `PipelineDemoReel.jsx`, register
 in `Root.jsx`) → verify-synth → stills → render → `scripts/mix-music.sh` →
 preflight. The skill at `.claude/skills/reel/SKILL.md` has the detailed steps.

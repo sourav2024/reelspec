@@ -34,6 +34,30 @@ The three frames above are from `pipeline-demo` — a reel that explains how it
 was made, built by this pipeline. Its [spec](remotion/src/specs/pipeline-demo.js)
 cites only measured times; rebuild it end to end with one command.
 
+## Built with reelspec: 100 reels in 100 days
+
+<p align="center">
+  <img src="docs/images/100-days.jpg" width="88%" alt="one frame from each of the 100 reels in the Production Notes 404 series" />
+</p>
+
+This pipeline was not designed up front. It was extracted from
+**[Production Notes 404](https://www.instagram.com/production.notes404/)**, a
+100-day Instagram series on DSA and system design (caching, consensus,
+CRDTs, vector search, LLM serving), built with
+[Claude Code](https://claude.com/claude-code) as the operator: one spec and
+one component per day, every caption timed to a measured voiceover onset.
+
+- **100 reels**, mostly 75–110 seconds each. Days 1–6 were overlays on camera
+  footage; days 7–100 are fully synthetic, with no camera and no stock footage.
+- **Days 19–100 use the Kokoro neural voice** shipped here as
+  `scripts/make-voiceover-kokoro.sh`.
+- Every rule in [docs/playbook.md](docs/playbook.md) was learned during the
+  series. The rule usually appeared the day after the reel that broke it.
+
+Made something with reelspec? Tag
+[@production.notes404](https://www.instagram.com/production.notes404/) or open
+a PR adding it to this section.
+
 ## What's in the box
 
 | | |
@@ -43,7 +67,7 @@ cites only measured times; rebuild it end to end with one command.
 | [`PipelineDemoReel.jsx`](remotion/src/PipelineDemoReel.jsx) + [`specs/pipeline-demo.js`](remotion/src/specs/pipeline-demo.js) | the reference synthetic reel — copy this pair to make your own |
 | [`characters.jsx`](remotion/src/characters.jsx) | 2D SVG character rig — poses are plain data, timed to onsets |
 | [`characters3d.jsx`](remotion/src/characters3d.jsx) | stylized low-poly 3D rig, same prop contract, zero model files |
-| [`scripts/`](scripts/) | voiceover builder, memory-safe whisper transcription, onset finder, music generator, sidechain mixer, spec verifier, delivered-file preflight |
+| [`scripts/`](scripts/) | voiceover builders (macOS `say`, or the cross-platform **Kokoro** neural voice), memory-safe whisper transcription, onset finder + collapsed-onset repair, spec retimer, music generator, sidechain mixer, spec verifier, delivered-file preflight |
 | [`docs/`](docs/) | the playbook — the expensive lessons, written down |
 | [`.claude/skills/reel/`](.claude/skills/reel/SKILL.md) | a Claude Code skill that walks an agent through the whole workflow |
 
@@ -77,7 +101,7 @@ npx remotion still src/index.js chars3d-testsheet out/testsheet.png --gl=angle
 2. **Build the voiceover**: `scripts/make-voiceover.sh <your-dir>` → audio +
    `blocks.json` (+ `words.json` if whisper-cli is installed). Read the
    readback it prints — pronunciation problems are caught here, not in the
-   final video.
+   final video. For a natural voice, use Kokoro instead (below).
 3. **Measure your anchors**: `python3 scripts/find-onset.py <your-dir>
    "some phrase"`. Every `t:` in the spec cites a measured time. Never
    estimate.
@@ -102,6 +126,31 @@ non-Latin script support, and why every rule exists.
 [docs/characters.md](docs/characters.md) the rig conventions and the
 sweep-don't-derive debugging method.
 
+## A natural voice: Kokoro
+
+macOS `say` is fine for prototyping, but it sounds flat. The series switched on
+Day 19 to [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), a local
+neural TTS. It is free, runs offline, gives the same audio for the same input,
+and works on Linux and Windows as well as macOS.
+
+```sh
+scripts/setup-kokoro.sh                                # once: venv + ~340MB models in ~/.cache/kokoro
+scripts/make-voiceover-kokoro.sh examples/kokoro-voice # vo.json → vo_norm.wav + blocks.json + words.json
+```
+
+Kokoro reads a `vo.json` instead of `script.txt`. Captions show the exact
+technical text, and `vo.json` holds the version written to be spoken, with an
+ellipsis before a reveal, a question mark that lifts the pitch, and a dash
+before a turn. Each segment also sets its own `speed` and `pause`. See
+[examples/kokoro-voice/vo.json](examples/kokoro-voice/vo.json) and the
+[format notes](scripts/tts/synth.py).
+
+**Changing the voice on an existing reel?** Copy the old `words.json` to
+`words.v1.json`, rebuild, then run
+`python3 scripts/retime-spec.py <dir> remotion/src/specs/<slug>.js`. It aligns
+the old and new word streams and remaps every timestamp in the spec. Review
+the result with `git diff`, then run `verify-synth`.
+
 ## Working with an AI agent
 
 This pipeline was built to be *operated* — measure, verify, render a still,
@@ -111,14 +160,16 @@ workflow; open the repo in Claude Code and ask for a reel.
 
 ## Platform notes
 
-- **Voiceover generation uses macOS `say`.** On Linux/Windows, bring your own
-  TTS (any tool that renders one wav per script line slots into
-  `make-voiceover.sh`'s structure), or record narration — the measuring,
-  verifying and rendering stages are platform-neutral.
+- **Voiceover:** `make-voiceover.sh` uses macOS `say`.
+  `make-voiceover-kokoro.sh` runs anywhere Python 3.10+ and ffmpeg do. You
+  can also record your own narration, since the measuring, verifying and
+  rendering stages don't depend on the platform.
 - Word-level caption sync wants
   [whisper.cpp](https://github.com/ggml-org/whisper.cpp)
-  (`brew install whisper-cpp`) and a model in `~/.cache/whisper/`. Without it
-  you still get exact block-level timing from `blocks.json`.
+  (`brew install whisper-cpp`) and a model in `~/.cache/whisper/` (default
+  `ggml-large-v3-turbo.bin`; point `WHISPER_MODEL` at any other, e.g. the
+  smaller `-q5_0` quantization). Without it you still get exact block-level
+  timing from `blocks.json`.
 - `scripts/transcribe.sh` budgets whisper concurrency from free **memory**
   (macOS `vm_stat`); adapt the `FREE_GB` line for Linux.
 

@@ -1,6 +1,6 @@
 {
   "name": "reelspec",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Spec-driven reel renderer — every frame drawn from code, timed to measured voiceover onsets",
   "private": true,
   "type": "module",
